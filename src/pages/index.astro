@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Benefits from '../components/Benefits.astro';
+import Pricing from '../components/Pricing.astro';
+import Signup from '../components/Signup.astro';
+import FAQ from '../components/FAQ.astro';
+import Footer from '../components/Footer.astro';
+
+const title = 'Versalo | Shopify Store Translation for International Sales';
+const description =
+  'Translate your Shopify store into 30 languages with Versalo. Launch a multilingual storefront, reach international customers, and sell in new markets with one-click Shopify store translation.';
+---
+
+<BaseLayout title={title} description={description}>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <Header />
+  <main id="main-content">
+    <Hero />
+    <Benefits />
+    <Pricing />
+    <Signup />
+    <FAQ />
+  </main>
+  <Footer />
+</BaseLayout>

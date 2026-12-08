@@ -1,0 +1,130 @@
+---
+const features = [
+  'Translate your Shopify store into 30 languages',
+  'One-click multilingual storefront setup',
+  'Manage translations from one place',
+  'Built for international Shopify sales',
+];
+---
+
+<section class="section pricing" id="pricing" aria-labelledby="pricing-heading">
+  <div class="container">
+    <div class="section__header section__header--center">
+      <p class="section__eyebrow">Simple pricing</p>
+      <h2 id="pricing-heading">One plan to start selling internationally</h2>
+      <p class="section__lead">
+        Clear pricing for Shopify store owners ready to launch a multilingual storefront.
+      </p>
+    </div>
+
+    <article class="pricing-card">
+      <div class="pricing-card__top">
+        <p class="pricing-card__plan">Starter</p>
+        <p class="pricing-card__price">
+          <span class="pricing-card__amount">$19</span>
+          <span class="pricing-card__period">/month</span>
+        </p>
+        <p class="pricing-card__desc">
+          Everything you need to translate your Shopify store and reach customers in new markets.
+        </p>
+      </div>
+
+      <ul class="pricing-card__features">
+        {features.map((feature) => (
+          <li>
+            <span class="check" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3.5 8.2 6.4 11l6.1-6.5" stroke="#252525" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+            <span>{feature}</span>
+          </li>
+        ))}
+      </ul>
+
+      <a class="btn btn--primary btn--full" href="#signup" data-scroll-to="signup">Start free trial</a>
+    </article>
+  </div>
+</section>
+
+<style>
+  .pricing {
+    background:
+      radial-gradient(circle at top center, rgba(255, 212, 59, 0.18), transparent 42%),
+      var(--color-off-white);
+  }
+
+  .pricing-card {
+    width: min(100%, 28rem);
+    margin-inline: auto;
+    padding: 1.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    background: var(--color-white);
+    box-shadow: var(--shadow-md);
+  }
+
+  .pricing-card__plan {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: var(--color-light-grey);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-charcoal);
+  }
+
+  .pricing-card__price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    margin-top: 1rem;
+  }
+
+  .pricing-card__amount {
+    font-size: clamp(2.75rem, 6vw, 3.5rem);
+    font-weight: 750;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    color: var(--color-charcoal);
+  }
+
+  .pricing-card__period {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+
+  .pricing-card__desc {
+    margin-top: 0.85rem;
+    color: var(--color-body);
+  }
+
+  .pricing-card__features {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .pricing-card__features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    font-size: 0.98rem;
+  }
+
+  .check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--color-primary);
+  }
+</style>

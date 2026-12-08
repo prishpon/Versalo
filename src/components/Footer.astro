@@ -1,0 +1,119 @@
+---
+const year = new Date().getFullYear();
+const links = [
+  { href: '#benefits', label: 'Benefits' },
+  { href: '#pricing', label: 'Pricing' },
+  { href: '#faq', label: 'FAQ' },
+  { href: '#signup', label: 'Get started' },
+];
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="brand" href="#top" aria-label="Versalo home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="28" height="28" rx="8" fill="#252525"></rect>
+            <path d="M6 8.5h4.7l3.4 9.3 3.4-9.3H22L15.8 21h-3.6L6 8.5z" fill="#FFD43B"></path>
+          </svg>
+        </span>
+        <span class="brand__name">Versalo</span>
+      </a>
+      <p>
+        Versalo helps Shopify store owners translate their stores into 30 languages
+        and reach customers in international markets.
+      </p>
+    </div>
+
+    <nav class="site-footer__nav" aria-label="Footer">
+      <p class="site-footer__label">Navigate</p>
+      <ul>
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} data-scroll-to={link.href.replace('#', '')}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+
+  <div class="container site-footer__bottom">
+    <p>&copy; {year} Versalo. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-top: var(--space-7);
+    background: var(--color-charcoal);
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr;
+    gap: 2rem;
+    padding-bottom: var(--space-6);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+  }
+
+  .brand__name {
+    font-size: 1.125rem;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    color: var(--color-white);
+  }
+
+  .site-footer__brand p {
+    max-width: 28rem;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .site-footer__label {
+    margin-bottom: 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  .site-footer__nav ul {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .site-footer__nav a {
+    display: inline-flex;
+    min-height: 2rem;
+    align-items: center;
+  }
+
+  .site-footer__nav a:hover {
+    color: var(--color-white);
+  }
+
+  .site-footer__bottom {
+    padding-block: 1.1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  @media (max-width: 700px) {
+    .site-footer__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,137 @@
+---
+const faqs = [
+  {
+    question: 'What is Versalo?',
+    answer:
+      'Versalo is a Shopify store translation SaaS that helps merchants translate their stores into 30 languages so they can reach international customers and sell in new markets.',
+  },
+  {
+    question: 'How many languages can I translate my store into?',
+    answer:
+      'Versalo supports translating a Shopify store into 30 languages, helping you create a multilingual storefront for shoppers in different regions.',
+  },
+  {
+    question: 'Is Versalo designed for Shopify stores?',
+    answer:
+      'Yes. Versalo is built specifically for Shopify store owners who want a straightforward way to offer multilingual ecommerce and grow international sales.',
+  },
+  {
+    question: 'How can translation help my international sales?',
+    answer:
+      'When customers can browse and buy in their preferred language, your products become easier to understand and purchase. That can support expansion into new markets without changing how you manage the store day to day.',
+  },
+  {
+    question: 'How do I get started?',
+    answer:
+      'Use the signup form on this page with your name and email to begin the demo trial flow. From there, you can explore how Versalo supports one-click Shopify store translation.',
+  },
+];
+---
+
+<section class="section faq" id="faq" aria-labelledby="faq-heading">
+  <div class="container faq__layout">
+    <div class="section__header">
+      <p class="section__eyebrow">FAQ</p>
+      <h2 id="faq-heading">Questions about Shopify store translation</h2>
+      <p class="section__lead">
+        Clear answers for merchants evaluating multilingual ecommerce and international expansion.
+      </p>
+    </div>
+
+    <div class="faq__list">
+      {
+        faqs.map((item) => (
+          <details class="faq-item">
+            <summary>
+              <span>{item.question}</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </summary>
+            <p>{item.answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    background: var(--color-off-white);
+  }
+
+  .faq__layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+  }
+
+  .faq__list {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .faq-item {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    padding: 0 1.1rem;
+  }
+
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.5rem;
+    padding-block: 0.9rem;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 650;
+    color: var(--color-charcoal);
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item__icon {
+    position: relative;
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+
+  .faq-item__icon::before,
+  .faq-item__icon::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 2px;
+    background: var(--color-charcoal);
+    transform: translate(-50%, -50%);
+  }
+
+  .faq-item__icon::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+    transition: transform 0.18s ease, opacity 0.18s ease;
+  }
+
+  .faq-item[open] .faq-item__icon::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+    opacity: 0;
+  }
+
+  .faq-item p {
+    padding-bottom: 1.1rem;
+    color: var(--color-body);
+  }
+
+  @media (max-width: 800px) {
+    .faq__layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

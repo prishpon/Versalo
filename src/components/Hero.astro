@@ -1,0 +1,331 @@
+---
+---
+
+<section class="hero" id="top" aria-labelledby="hero-heading">
+  <div class="container hero__grid">
+    <div class="hero__content">
+      <p class="hero__eyebrow">Shopify store translation</p>
+      <h1 id="hero-heading">Sell in 30 languages by Friday</h1>
+      <p class="hero__lead">
+        Versalo helps Shopify store owners translate their stores into 30 languages
+        with one click, so you can reach international customers and sell in new markets
+        without rebuilding your catalog.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#signup" data-scroll-to="signup">Start free trial</a>
+        <a class="btn btn--ghost" href="#pricing">See pricing</a>
+      </div>
+      <p class="hero__note">Built for Shopify merchants expanding into multilingual ecommerce.</p>
+    </div>
+
+    <div class="hero__visual">
+      <figure class="storefront">
+        <figcaption class="sr-only">
+          Illustration of a Shopify storefront switching between languages for international shoppers.
+        </figcaption>
+        <div class="storefront__window" aria-hidden="true">
+          <div class="storefront__chrome">
+            <span></span><span></span><span></span>
+            <div class="storefront__url">yourstore.myshopify.com</div>
+          </div>
+          <div class="storefront__body">
+            <div class="storefront__top">
+              <div class="storefront__logo">Northline Goods</div>
+              <div class="lang-switch">
+                <span class="lang-switch__item is-active">EN</span>
+                <span class="lang-switch__item">DE</span>
+                <span class="lang-switch__item">JA</span>
+              </div>
+            </div>
+            <div class="storefront__product">
+              <div class="storefront__image"></div>
+              <div class="storefront__copy">
+                <div class="line line--lg"></div>
+                <div class="line"></div>
+                <div class="line line--sm"></div>
+                <div class="storefront__price">$48</div>
+                <div class="storefront__cta">Add to cart</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="translation-chip translation-chip--one" aria-hidden="true">FR ready</div>
+        <div class="translation-chip translation-chip--two" aria-hidden="true">30 languages</div>
+        <div class="translation-chip translation-chip--three" aria-hidden="true">One click</div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 7vw, 5.5rem);
+    background:
+      radial-gradient(circle at top right, rgba(255, 212, 59, 0.28), transparent 34%),
+      linear-gradient(180deg, #fafaf7 0%, #f3f4f0 100%);
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: var(--space-4);
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-white);
+    font-size: 0.8125rem;
+    font-weight: 650;
+    letter-spacing: 0.02em;
+    color: var(--color-charcoal);
+  }
+
+  .hero h1 {
+    max-width: 11ch;
+    font-size: clamp(2.35rem, 5vw, 3.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: var(--color-charcoal);
+  }
+
+  .hero__lead {
+    max-width: 34rem;
+    margin-top: var(--space-5);
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    color: var(--color-body);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: var(--space-6);
+  }
+
+  .hero__note {
+    margin-top: var(--space-4);
+    font-size: 0.925rem;
+    color: var(--color-muted);
+  }
+
+  .storefront {
+    margin: 0;
+    position: relative;
+    padding: 0.85rem 0.65rem 1rem;
+  }
+
+  .storefront__window {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    background: var(--color-white);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+
+  .storefront__chrome {
+    display: grid;
+    grid-template-columns: auto auto auto 1fr;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.85rem 1rem;
+    background: var(--color-light-grey);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .storefront__chrome span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #d7d8d4;
+  }
+
+  .storefront__url {
+    margin-left: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background: var(--color-white);
+    font-size: 0.75rem;
+    color: var(--color-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .storefront__body {
+    position: relative;
+    padding: 1.25rem;
+  }
+
+  .storefront__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .storefront__logo {
+    font-weight: 700;
+    color: var(--color-charcoal);
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.2rem;
+    border-radius: 999px;
+    background: var(--color-light-grey);
+  }
+
+  .lang-switch__item {
+    min-width: 2.25rem;
+    padding: 0.35rem 0.55rem;
+    border-radius: 999px;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-muted);
+  }
+
+  .lang-switch__item.is-active {
+    background: var(--color-primary);
+    color: var(--color-charcoal);
+  }
+
+  .storefront__product {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(180deg, #fff 0%, #fafaf7 100%);
+  }
+
+  .storefront__image {
+    min-height: 150px;
+    border-radius: var(--radius-md);
+    background:
+      linear-gradient(145deg, rgba(255, 212, 59, 0.85), rgba(255, 212, 59, 0.2)),
+      repeating-linear-gradient(
+        -35deg,
+        transparent,
+        transparent 10px,
+        rgba(37, 37, 37, 0.04) 10px,
+        rgba(37, 37, 37, 0.04) 20px
+      );
+  }
+
+  .storefront__copy {
+    display: grid;
+    align-content: start;
+    gap: 0.55rem;
+    padding-top: 0.25rem;
+  }
+
+  .line {
+    height: 10px;
+    border-radius: 999px;
+    background: #e7e8e4;
+  }
+
+  .line--lg {
+    width: 78%;
+    height: 14px;
+  }
+
+  .line--sm {
+    width: 48%;
+  }
+
+  .storefront__price {
+    margin-top: 0.35rem;
+    font-size: 1.25rem;
+    font-weight: 750;
+    color: var(--color-charcoal);
+  }
+
+  .storefront__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    margin-top: 0.25rem;
+    min-height: 36px;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background: var(--color-charcoal);
+    color: var(--color-white);
+    font-size: 0.8rem;
+    font-weight: 650;
+  }
+
+  .translation-chip {
+    position: absolute;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-white);
+    box-shadow: var(--shadow-sm);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-charcoal);
+  }
+
+  .translation-chip--one {
+    top: 5.1rem;
+    right: 0;
+  }
+
+  .translation-chip--two {
+    bottom: 2rem;
+    left: 0;
+  }
+
+  .translation-chip--three {
+    right: 1.1rem;
+    bottom: 0.15rem;
+    background: var(--color-primary);
+    border-color: transparent;
+  }
+
+  @media (max-width: 960px) {
+    .hero__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+      max-width: 14ch;
+    }
+
+    .hero__visual {
+      max-width: 34rem;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .storefront__product {
+      grid-template-columns: 1fr;
+    }
+
+    .translation-chip--one,
+    .translation-chip--two {
+      position: static;
+      display: inline-flex;
+      margin-top: 0.75rem;
+      margin-right: 0.5rem;
+    }
+
+    .translation-chip--three {
+      position: static;
+      display: inline-flex;
+      margin-top: 0.75rem;
+    }
+  }
+</style>
