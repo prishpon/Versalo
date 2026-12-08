@@ -8,6 +8,8 @@ const nav = document.querySelector('[data-nav]');
 const mobileNavQuery = window.matchMedia('(max-width: 767px)');
 
 if (header && navToggle && nav) {
+  const toggleLabel = navToggle.querySelector('[data-nav-toggle-label]');
+
   const syncNavInert = () => {
     if (!mobileNavQuery.matches) {
       nav.removeAttribute('inert');
@@ -21,13 +23,46 @@ if (header && navToggle && nav) {
     }
   };
 
+  const syncToggleLabel = (open) => {
+    const label = open ? 'Close menu' : 'Open menu';
+    navToggle.setAttribute('aria-label', label);
+    if (toggleLabel) toggleLabel.textContent = label;
+  };
+
+  const getHeaderBarHeight = () => {
+    const bar = header.querySelector('.site-header__bar');
+    return bar ? bar.offsetHeight : header.offsetHeight;
+  };
+
+  const clearScrollLock = () => {
+    document.documentElement.style.removeProperty('overflow');
+    document.body.style.removeProperty('overflow');
+    document.body.style.removeProperty('padding-top');
+  };
+
   const setOpen = (open) => {
+    const lockScroll = open && mobileNavQuery.matches;
+
+    if (lockScroll) {
+      // Reserve space so switching sticky → fixed does not jump page content.
+      document.body.style.paddingTop = `${getHeaderBarHeight()}px`;
+    } else {
+      clearScrollLock();
+    }
+
     header.dataset.open = open ? 'true' : 'false';
     navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    document.body.style.overflow = open && mobileNavQuery.matches ? 'hidden' : '';
+
+    if (lockScroll) {
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+    }
+
+    syncToggleLabel(open);
     syncNavInert();
   };
 
+  syncToggleLabel(false);
   syncNavInert();
 
   if (typeof mobileNavQuery.addEventListener === 'function') {
